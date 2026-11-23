@@ -1,0 +1,50 @@
+==================== 2026-11-05T13:38:35.664429Z | 01a1abee-c9c8-7182-af0c-05d5e75b905e ====================
+13:38:35.676756 [info ]: Installing dbt project and profile setup
+13:38:35.941952 [info ]: Info Created .vscode/extensions.json with dbt extension recommendation
+13:38:35.968097 [info ]: Success Project created successfully!
+13:38:35.969434 [info ]: Info Project name: jaffle_shop
+13:38:35.975016 [info ]: Info Project directory: jaffle_shop
+13:38:58.101600 [info ]: Info Setting up your profile...
+13:38:58.112800 [info ]: Loading ~/.dbt/profiles.yml
+13:38:58.155135 [info ]: Profile 'jaffle_shop' already exists. You can choose how to proceed.
+13:39:23.123124 [info ]: Info Creating new profile...
+13:42:11.965361 [info ]: Info Backup created at C:\Users\massi\.dbt\profiles.yml.bkp
+13:42:11.979189 [info ]: Success Profile written to C:\Users\massi\.dbt\profiles.yml
+13:42:11.982459 [info ]: Validating profile inputs, adapters, and connection
+
+13:42:11.984183 [info ]: dbt 2.0.6
+13:42:11.995360 [info ]: Started loading project
+13:42:12.057999 [info ]: Loading ~/.dbt/profiles.yml
+13:42:12.070734 [info ]: Finished loading project [  0.08s]
+13:42:12.078545 [info ]: Started debugging
+13:42:12.079590 [info ]: Debugging profile: dev
+13:42:12.080723 [info ]: Debugging dbt version: 2.0.6
+13:42:12.081629 [info ]: Debugging platform: windows x86_64 (windows)
+13:42:12.083280 [info ]: Debugging adapter type: bigquery (remote)
+13:42:12.229282 [info ]: Debugging dependencies:
+  git: OK
+13:42:12.238357 [info ]: Debugging connection:
+  "database": "cnam-pipeline",
+  "schema": "cnam",
+  "method": "oauth",
+  "location": "europe-west1",
+  "dataproc_batch": null
+13:42:12.257982 [debug]: BigQuery driver resolved: bigquery 0.21.0.dev+dbt0.21.19
+13:42:12.937353 [debug]: borrow_tlocal_connection() took 685.5293ms
+13:42:12.959443 [debug]: create_debug_span(...).entered() took 2.0086ms
+13:42:16.648839 [debug]: stmt.execute() (submit+wait_for_completion, returns reader) took 3.6858377s
+13:42:16.649358 [debug]: reader.schema() took 433.7µs
+13:42:17.067958 [debug]: do_execute(conn) (closure: stmt.execute + schema + batch loop) took 4.1082573s
+13:42:17.068893 [debug]: concat_batches + normalize_result_column_names took 857.7µs
+13:42:17.070208 [debug]: record_current_span_status_from_attrs took 1.2411ms
+13:42:17.070598 [debug]: Query executed on node unknown:
+select 1 as id
+13:42:17.070932 [debug]: drop(query_span_guard) (span exit/export) took 664.8µs
+13:42:17.076314 [debug]: adapter.execute() (full call, incl. adbc_execute_with_options) took 4.1388711s
+13:42:17.077259 [info ]: Debugging connection test: OK (4.8s)
+13:42:17.085040 [info ]: Debugged All checks passed!
+13:42:17.088018 [info ]: Finished debugging [  5.01s]
+13:42:17.117570 [info ]: New version available 2.0.11 (run `dbt system update`)
+13:42:17.217246 [info ]: 
+==================== Execution Summary =====================
+Finished 'init' successfully for target 'dev' [3m 42s]

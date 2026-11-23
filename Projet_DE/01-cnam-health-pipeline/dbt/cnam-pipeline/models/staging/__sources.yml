@@ -1,0 +1,17 @@
+version: 2
+
+sources:
+  - name: cnam
+    schema: cnam
+    description: >-
+      Jeux de données de la CNAM sur les comorbidités, les professionnels de
+      santé et les dépenses de soins de ville.
+    tables:
+      - name: professionnelle
+        description: >-
+          Données sur les professionnels de santé et leur patientèle.
+      - name: comorbidités
+        description: Données relatives aux comorbidités.
+      - name: depenses_2025
+        description: Dépenses de soins de ville pour l'année 2025 (janvier-avril 2025).
+      

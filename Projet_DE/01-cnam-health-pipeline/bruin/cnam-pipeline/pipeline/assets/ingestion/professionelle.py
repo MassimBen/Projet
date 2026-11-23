@@ -1,5 +1,5 @@
 """@bruin
-name: cnam.professionelle
+name: cnam.professionnelle
 type: python
 image: python:3.11
 connection: cnam

@@ -1,0 +1,35 @@
+models:
+  - name: stg_professionnelles
+    description: Patientèle annuelle des professionnels de santé, nettoyée depuis la
+      source CNAM.
+
+    columns:
+      - name: annee
+        description: Année de référence.
+        data_tests:
+          - not_null
+      - name: profession_sante
+        description: La professionelle de santé.
+        data_tests:
+          - not_null
+      - name: code_region
+        description: Le code de la région.
+        data_tests:
+          - not_null
+      - name: code_departement
+        description: Le code du département.
+        data_tests:
+          - not_null 
+      - name: nombre_patients_medecin_traitant
+        description: Le nombre de patients suivis par un médecin traitant.
+        data_tests:
+          - not_null
+          - dbt_utils.expression_is_true:
+              arguments:
+                expression: ">= 0"
+    
+      - name: taux_evolution_annuel
+        description: Le taux d'évolution annuel.
+      - name: taux_evolution_annuel_valeur
+        description: La valeur du taux d'évolution annuel.
+          - unique
