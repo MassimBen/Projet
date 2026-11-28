@@ -1,0 +1,12 @@
+-- Guide de construction du mart de dépenses de santé.
+-- Entrée prévue : int_depenses.
+--
+-- Étapes à réaliser :
+-- 1. Définir le grain de restitution et les dimensions métier réellement utiles.
+-- 2. Choisir les périodes de soins ou de remboursement comme axe temporel et documenter ce choix.
+-- 3. Sélectionner les mesures après confirmation de leurs unités et définitions dans le dictionnaire CNAM.
+-- 4. Définir les règles d'agrégation des montants, actes et coefficients sans mélanger des grains incompatibles.
+-- 5. Permettre l'analyse par prestation, nature, spécialités et statuts lorsque ces dimensions sont pertinentes.
+-- 6. Décrire la couverture temporelle (janvier à avril 2025 dans le périmètre documenté).
+-- 7. Documenter le grain, les dimensions et les mesures dans le YAML associé.
+-- 8. Comparer les totaux par période au modèle intermédiaire et expliquer les écarts éventuels.

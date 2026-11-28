@@ -1,0 +1,28 @@
+version: 2
+
+models:
+  - name: mart_comorbidites
+    description: >
+      Mart destiné à l'analyse des effectifs et proportions de comorbidités par période,
+      territoire et classification clinique; documenter le grain avant publication.
+    columns:
+      - name: annee
+        description: Année de référence.
+      - name: code_region
+        description: Code de région; 99 correspond au niveau national selon la source.
+      - name: code_departement
+        description: Code de département; 999 correspond au niveau national selon la source.
+      - name: patho_niv1
+        description: Niveau de classification de la pathologie étudiée.
+      - name: patho_niv2
+        description: Niveau de classification détaillé de la pathologie étudiée.
+      - name: patho_niv3
+        description: Niveau de classification le plus détaillé de la pathologie étudiée.
+      - name: comorbidite
+        description: Comorbidité associée à la pathologie étudiée.
+      - name: ncomorb
+        description: Effectif associé à la comorbidité.
+      - name: ntop
+        description: Effectif associé à la pathologie ou prise en charge étudiée.
+      - name: proportion_comorb
+        description: Proportion de comorbidité; préciser son dénominateur dans la documentation métier.

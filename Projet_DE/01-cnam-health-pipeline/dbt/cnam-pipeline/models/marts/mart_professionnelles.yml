@@ -1,0 +1,22 @@
+version: 2
+
+models:
+  - name: mart_professionnelles
+    description: >
+      Mart destiné à l'analyse de la patientèle annuelle des professionnels de santé.
+      Définir et documenter le grain ainsi que le traitement des niveaux géographiques avant publication.
+    columns:
+      - name: annee
+        description: Année de référence.
+      - name: profession_sante
+        description: Profession de santé analysée.
+      - name: code_region
+        description: Code de région lorsque le niveau régional est retenu.
+      - name: code_departement
+        description: Code de département lorsque le niveau départemental est retenu.
+      - name: nombre_patients_medecin_traitant
+        description: Indicateur de patientèle; ne pas additionner des territoires imbriqués.
+      - name: taux_evolution_annuel
+        description: Modalité d'évolution publiée, y compris les valeurs non numériques.
+      - name: taux_evolution_annuel_valeur
+        description: Valeur numérique d'évolution lorsqu'elle est disponible.

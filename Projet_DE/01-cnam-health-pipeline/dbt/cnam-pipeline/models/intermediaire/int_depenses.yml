@@ -1,0 +1,28 @@
+version: 2
+
+models:
+  - name: int_depenses
+    description: >
+      Préparation analytique des dépenses agrégées de soins de ville pour 2025.
+      Confirmer le grain et les unités des mesures avec le dictionnaire CNAM avant toute agrégation.
+    columns:
+      - name: periode_remboursement
+        description: Période de remboursement issue de la source; valider le format avant conversion.
+      - name: periode_soins
+        description: Période de soins issue de la source; valider le format avant conversion.
+      - name: code_prestation_top
+        description: Code du regroupement de prestation.
+      - name: code_nature_prestation
+        description: Code de nature de la prestation.
+      - name: taux_remboursement
+        description: Taux publié; vérifier son unité et ses modalités.
+      - name: montant_remboursement
+        description: Mesure monétaire dont l'unité doit être confirmée dans le dictionnaire.
+      - name: montant_reconnu
+        description: Mesure monétaire dont l'unité doit être confirmée dans le dictionnaire.
+      - name: montant_depense
+        description: Mesure monétaire dont l'unité doit être confirmée dans le dictionnaire.
+      - name: nombre_actes
+        description: Dénombrement d'actes associé à la ligne agrégée.
+      - name: coefficient_activite
+        description: Coefficient d'activité publié; interprétation à confirmer dans le dictionnaire.

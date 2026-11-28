@@ -1,0 +1,12 @@
+-- Guide de construction du mart de comorbidités.
+-- Entrée prévue : int_comorbidites.
+--
+-- Étapes à réaliser :
+-- 1. Choisir et documenter le grain d'analyse (année, territoire, pathologie et comorbidité).
+-- 2. Sélectionner le niveau de classification clinique adapté aux besoins des utilisateurs.
+-- 3. Exposer les effectifs et la proportion avec leur dénominateur et leur définition.
+-- 4. Distinguer les lignes nationales (codes 99/999) des lignes régionales ou départementales.
+-- 5. Éviter de sommer des catégories pathologiques qui se recouvrent.
+-- 6. Décrire les limites d'interprétation et la provenance des indicateurs.
+-- 7. Documenter le grain, les dimensions et les mesures dans le YAML associé.
+-- 8. Contrôler la cohérence des agrégats avec le modèle intermédiaire.

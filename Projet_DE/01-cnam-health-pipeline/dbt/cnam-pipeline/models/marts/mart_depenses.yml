@@ -1,0 +1,24 @@
+version: 2
+
+models:
+  - name: mart_depenses
+    description: >
+      Mart destiné à l'analyse des dépenses agrégées de soins de ville pour 2025.
+      Confirmer le grain métier et les unités avant de publier des mesures agrégées.
+    columns:
+      - name: periode_soins
+        description: Période à laquelle les soins se rapportent, si retenue comme axe temporel.
+      - name: periode_remboursement
+        description: Période de remboursement, à distinguer de la période de soins.
+      - name: code_prestation_top
+        description: Dimension de regroupement des prestations.
+      - name: code_nature_prestation
+        description: Dimension de nature de prestation.
+      - name: montant_remboursement
+        description: Mesure à agréger uniquement après confirmation de son unité et de son grain.
+      - name: montant_reconnu
+        description: Mesure à agréger uniquement après confirmation de son unité et de son grain.
+      - name: montant_depense
+        description: Mesure à agréger uniquement après confirmation de son unité et de son grain.
+      - name: nombre_actes
+        description: Mesure de volume d'actes; valider son grain avant sommation.

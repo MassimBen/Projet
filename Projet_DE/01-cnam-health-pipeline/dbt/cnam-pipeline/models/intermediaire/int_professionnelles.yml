@@ -1,0 +1,22 @@
+version: 2
+
+models:
+  - name: int_professionnelles
+    description: >
+      Préparation analytique de la patientèle annuelle des professionnels de santé.
+      Le grain et les règles de contrôle restent à confirmer à partir du dictionnaire CNAM.
+    columns:
+      - name: annee
+        description: Année de référence conservée depuis le staging.
+      - name: profession_sante
+        description: Profession de santé publiée par la source.
+      - name: code_region
+        description: Code de région, à conserver comme texte pour préserver les zéros initiaux éventuels.
+      - name: code_departement
+        description: Code de département, à conserver comme texte pour préserver les zéros initiaux éventuels.
+      - name: nombre_patients_medecin_traitant
+        description: Patientèle moyenne publiée; vérifier les valeurs et unités avant agrégation.
+      - name: taux_evolution_annuel
+        description: Modalité publiée, pouvant contenir du texte non numérique.
+      - name: taux_evolution_annuel_valeur
+        description: Valeur numérique de l'évolution lorsqu'elle est disponible.

@@ -1,0 +1,12 @@
+-- Guide de construction du mart de patientèle des professionnels de santé.
+-- Entrée prévue : int_professionnelles.
+--
+-- Étapes à réaliser :
+-- 1. Choisir le grain de restitution (par exemple année, profession et territoire).
+-- 2. Décider si les niveaux national, régional et départemental sont exposés ensemble ou dans des vues distinctes.
+-- 3. Sélectionner les dimensions de temps, de profession et de géographie utiles aux utilisateurs.
+-- 4. Définir les indicateurs de patientèle et d'évolution; conserver les modalités NS/NC séparées des valeurs numériques.
+-- 5. Éviter de sommer des niveaux géographiques imbriqués dans un même total.
+-- 6. Décrire les usages, les limites de comparaison temporelle et le secret statistique applicable.
+-- 7. Documenter le grain et les indicateurs dans le YAML associé.
+-- 8. Valider les résultats par année et territoire avec le modèle intermédiaire.

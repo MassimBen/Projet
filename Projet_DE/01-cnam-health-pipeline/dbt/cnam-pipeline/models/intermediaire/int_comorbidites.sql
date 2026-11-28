@@ -1,0 +1,12 @@
+-- Guide de transformation du modèle intermédiaire des comorbidités.
+-- Source : stg_comorbidités.
+--
+-- Étapes à réaliser :
+-- 1. Définir le grain à partir de l'année, du territoire et des niveaux de pathologie/comorbidité.
+-- 2. Conserver les codes géographiques nationaux (région 99, département 999) sans les traiter comme des valeurs manquantes.
+-- 3. Contrôler les valeurs absentes et les modalités des champs de pathologie et de priorité.
+-- 4. Vérifier que les effectifs ncomorb et ntop sont cohérents et non négatifs.
+-- 5. Vérifier la proportion publiée en la comparant à ncomorb / ntop lorsque le dénominateur est exploitable.
+-- 6. Ne pas additionner des niveaux de pathologie qui se chevauchent; documenter le niveau retenu pour chaque analyse.
+-- 7. Conserver les dimensions nécessaires à l'analyse géographique et clinique.
+-- 8. Comparer les volumes et les indicateurs au staging, puis documenter les exceptions.

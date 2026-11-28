@@ -1,0 +1,28 @@
+version: 2
+
+models:
+  - name: int_comorbidites
+    description: >
+      Préparation analytique des effectifs et proportions de comorbidités par année,
+      territoire et niveaux de pathologie; le grain exact est à confirmer.
+    columns:
+      - name: annee
+        description: Année de référence de l'observation.
+      - name: code_region
+        description: Code régional; 99 représente le niveau national selon la source.
+      - name: code_departement
+        description: Code départemental; 999 représente le niveau national selon la source.
+      - name: patho_niv1
+        description: Premier niveau de classification de la pathologie étudiée.
+      - name: patho_niv2
+        description: Deuxième niveau de classification de la pathologie étudiée.
+      - name: patho_niv3
+        description: Troisième niveau de classification de la pathologie étudiée.
+      - name: comorbidite
+        description: Code ou libellé technique de la comorbidité associée.
+      - name: ncomorb
+        description: Effectif pris en charge pour la comorbidité associée.
+      - name: ntop
+        description: Effectif pris en charge pour la pathologie ou prise en charge étudiée.
+      - name: proportion_comorb
+        description: Proportion publiée; vérifier son calcul et son dénominateur.
