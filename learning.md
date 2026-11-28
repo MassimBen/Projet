@@ -139,3 +139,33 @@ La commande de migration envisagée est `git lfs migrate import --include="*.CSV
 **État**
 
 La procédure Git LFS est proposée, mais la migration et le push n'ont pas été confirmés. Après exécution, consigner le résultat de `git lfs ls-files`, `git status -sb` et du push.
+
+## 5. dbt — dataset BigQuery introuvable dans la région de la requête
+
+**Message observé le 23 novembre 2026**
+
+```text
+Database Error in model stg_professionnelles
+BigQuery Error 404: Not found: Dataset cnam-pipeline:cnam
+was not found in location europe-west1
+```
+
+L'erreur survient pendant l'exécution de `stg_professionnelles`, qui lit la source `cnam.professionnelle`. La compilation du modèle avait réussi ; c'est l'exécution de la requête BigQuery qui échoue. Le message peut indiquer que le dataset n'existe pas dans le projet visé, ou que la région de la requête ne correspond pas à la localisation du dataset.
+
+La documentation du projet indique que le dataset `cnam` devrait être en région `EU`, tandis que le message d'erreur montre que la requête est envoyée dans `europe-west1`. La localisation réelle du dataset et le paramètre de profil dbt n'ont pas encore été vérifiés ; la différence de localisation est donc une piste à confirmer, pas une cause définitivement établie.
+
+**Vérifications et solution proposées**
+
+1. Dans la console BigQuery, vérifier que le dataset `cnam` existe dans le projet `cnam-pipeline` et relever sa localisation exacte.
+2. Dans `%USERPROFILE%\.dbt\profiles.yml`, vérifier le paramètre `location` de la cible dbt utilisée. Ne pas partager le fichier ou son contenu s'il contient des identifiants.
+3. Configurer le paramètre `location` pour qu'il corresponde à la localisation du dataset. Si celui-ci est bien en `EU`, utiliser `EU` pour le job dbt ; s'il est en `europe-west1`, conserver cette région.
+4. Si le dataset n'existe pas dans le projet attendu, confirmer le projet et la destination avant de le créer ou de charger les données.
+
+La localisation d'un dataset BigQuery ne peut pas être changée après sa création. Si elle est incorrecte, il faut utiliser un dataset dans la bonne région ou planifier une migration des données.
+
+**Validation attendue**
+
+- `dbt debug` confirme que la configuration et la connexion utilisées sont valides.
+- `dbt build --select stg_professionnelles` termine avec succès et les tests du modèle passent.
+
+La correction de la localisation et son exécution n'ont pas encore été confirmées.
