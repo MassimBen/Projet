@@ -1,4 +1,4 @@
--- Guide de transformation du modèle intermédiaire des dépenses.
+-- modèle intermédiaire des dépenses.
 -- Source : stg_depenses.
 --
 -- Étapes à réaliser :
