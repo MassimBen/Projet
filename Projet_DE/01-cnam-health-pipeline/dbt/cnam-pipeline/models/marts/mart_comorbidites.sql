@@ -1,4 +1,4 @@
--- Guide de construction du mart de comorbidités.
+-- mart de comorbidités.
 -- Entrée prévue : int_comorbidites.
 --
 -- Étapes à réaliser :
