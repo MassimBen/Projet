@@ -1,4 +1,4 @@
--- Guide de construction du mart de dépenses de santé.
+-- mart de dépenses de santé.
 -- Entrée prévue : int_depenses.
 --
 -- Étapes à réaliser :
