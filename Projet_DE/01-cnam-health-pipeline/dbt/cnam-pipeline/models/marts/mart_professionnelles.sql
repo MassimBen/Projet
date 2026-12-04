@@ -1,4 +1,4 @@
--- Guide de construction du mart de patientèle des professionnels de santé.
+-- mart de patientèle des professionnels de santé.
 -- Entrée prévue : int_professionnelles.
 --
 -- Étapes à réaliser :
