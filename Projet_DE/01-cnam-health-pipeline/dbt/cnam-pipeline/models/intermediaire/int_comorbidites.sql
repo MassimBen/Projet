@@ -1,4 +1,4 @@
--- Guide de transformation du modèle intermédiaire des comorbidités.
+-- modèle intermédiaire des comorbidités.
 -- Source : stg_comorbidités.
 --
 -- Étapes à réaliser :
