@@ -3,7 +3,8 @@ version: 2
 models:
   - name: int_depenses
     description: >
-      Préparation analytique des dépenses agrégées de soins de ville pour 2025(janvier-avril).
+      Préparation analytique des dépenses agrégées de soins de ville pour 2025
+      (janvier à avril).
     columns:
       - name: periode_remboursement
         description: Période de remboursement issue de la source; valider le format avant conversion.
@@ -14,13 +15,13 @@ models:
       - name: code_nature_prestation
         description: Code de nature de la prestation.
       - name: taux_remboursement
-        description: Taux publié
+        description: Taux de remboursement publié par la source.
       - name: montant_remboursement
         description: Mesure monétaire dont l'unité doit être confirmée dans le dictionnaire.
       - name: montant_base_remboursement
-        description: Mesure monétaire dont l'unité doit être confirmée dans le dictionnaire.
+        description: Montant de base de remboursement.
       - name: montant_depassement
-        description: Mesure monétaire dont l'unité doit être confirmée dans le dictionnaire.
+        description: Montant du dépassement.
       - name: nombre_actes
         description: Dénombrement d'actes associé à la ligne agrégée.
       - name: coefficient_activite

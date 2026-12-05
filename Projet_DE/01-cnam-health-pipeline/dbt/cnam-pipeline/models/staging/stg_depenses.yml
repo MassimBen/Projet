@@ -9,8 +9,8 @@ models:
         description: Période de remboursement, généralement au format AAAAMM.
       - name: periode_soins
         description: Période de soins, généralement au format AAAAMM.
-      - name: code_prestation_top
-        description: Code du regroupement de prestation facturée.
+      - name: indicateur_travailleur_independant
+        description: Indicateur du statut de travailleur indépendant.
       - name: libelle_prestation_top
         description: Libellé du regroupement de prestation facturée.
       - name: code_serie
@@ -67,10 +67,10 @@ models:
           - dbt_utils.expression_is_true:
               arguments:
                 expression: ">= 0"
-      - name: montant_reconnu
-        description: Montant reconnu, selon la définition de la source.
-      - name: montant_depense
-        description: Montant de dépense, selon la définition de la source.
+      - name: montant_base_remboursement
+        description: Montant de base de remboursement.
+      - name: montant_depassement
+        description: Montant du dépassement.
       - name: nombre_actes
         description: Nombre d'actes associé à l'agrégat.
       - name: coefficient_activite
