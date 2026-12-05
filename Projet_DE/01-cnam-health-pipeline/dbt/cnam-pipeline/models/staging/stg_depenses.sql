@@ -2,7 +2,7 @@ with source_depenses as (
     select
         cast(rem_date as string) as periode_remboursement,
         cast(sns_date as string) as periode_soins,
-        prs_fac_top as code_prestation_top,
+        prs_fac_top as indicateur_travailleur_independant,
         l_fac_top as libelle_prestation_top,
         serie as code_serie,
         l_serie as libelle_serie,
@@ -26,8 +26,8 @@ with source_depenses as (
         exe_stj1 as code_statut_juridique_executant,
         l_exe_stj1 as libelle_statut_juridique_executant,
         rem_mon as montant_remboursement,
-        rec_mon as montant_reconnu,
-        dep_mon as montant_depense,
+        rec_mon as montant_base_remboursement,
+        dep_mon as montant_depassement,
         act_dnb as nombre_actes,
         act_coe as coefficient_activite
     from {{ source('cnam', 'depenses_2025') }}
@@ -36,7 +36,7 @@ with source_depenses as (
 select
     periode_remboursement,
     periode_soins,
-    code_prestation_top,
+    indicateur_travailleur_independant,
     libelle_prestation_top,
     code_serie,
     libelle_serie,
@@ -60,8 +60,8 @@ select
     code_statut_juridique_executant,
     libelle_statut_juridique_executant,
     montant_remboursement,
-    montant_reconnu,
-    montant_depense,
+    montant_base_remboursement,
+    montant_depassement,
     nombre_actes,
     coefficient_activite
 from source_depenses

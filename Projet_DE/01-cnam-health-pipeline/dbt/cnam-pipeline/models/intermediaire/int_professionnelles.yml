@@ -2,21 +2,51 @@ version: 2
 
 models:
   - name: int_professionnelles
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns:
+              - annee
+              - profession_sante
+              - code_region
+              - code_departement
     description: >
-      Préparation analytique de la patientèle annuelle des professionnels de santé.
-      Le grain et les règles de contrôle restent à confirmer à partir du dictionnaire CNAM.
+      Prépare les données annuelles de patientèle des professionnels de santé pour l'analyse,
+      en conservant le grain par année, profession de santé et territoire.
+      Les indicateurs proviennent du modèle de staging CNAM et ne sont ni agrégés ni cumulés.
     columns:
       - name: annee
-        description: Année de référence conservée depuis le staging.
+        description: Année civile de référence de la patientèle.
+        data_tests:
+          - not_null
       - name: profession_sante
-        description: Profession de santé publiée par la source.
+        description: Profession de santé concernée par l'indicateur publié.
+        data_tests:
+          - not_null
       - name: code_region
-        description: Code de région, à conserver comme texte pour préserver les zéros initiaux éventuels.
+        description: Code de région conservé comme texte pour préserver les zéros initiaux.
+        data_tests:
+          - not_null
+      - name: libelle_region
+        description: Libellé officiel de la région associée à la ligne de patientèle.
       - name: code_departement
-        description: Code de département, à conserver comme texte pour préserver les zéros initiaux éventuels.
+        description: Code de département conservé comme texte pour préserver les zéros initiaux.
+        data_tests:
+          - not_null
+      - name: libelle_departement
+        description: Libellé officiel du département associé à la ligne de patientèle.
       - name: nombre_patients_medecin_traitant
-        description: Patientèle moyenne publiée; vérifier les valeurs et unités avant agrégation.
+        description: Nombre moyen de patients ayant déclaré le professionnel comme médecin traitant.
+        data_tests:
+          - not_null
+          - dbt_utils.expression_is_true:
+              arguments:
+                expression: ">= 0"
       - name: taux_evolution_annuel
-        description: Modalité publiée, pouvant contenir du texte non numérique.
+        description: >
+          Taux d'évolution annuel publié; peut contenir des modalités textuelles
+          telles que NS ou NC.
       - name: taux_evolution_annuel_valeur
-        description: Valeur numérique de l'évolution lorsqu'elle est disponible.
+        description: >
+          Valeur numérique du taux d'évolution lorsqu'elle est disponible;
+          à utiliser pour les calculs et visualisations.

@@ -1,6 +1,6 @@
 # Journal d'apprentissage — pipeline CNAM
 
-Ce document conserve les incidents d'exécution, leurs causes identifiées et les pistes de correction. Il décrit le run ci-dessous ; les corrections proposées n'ont pas encore été appliquées ni validées.
+Ce document conserve les incidents d'exécution, leurs causes identifiées et les pistes de correction. L'état de chaque correction est précisé dans l'incident concerné.
 
 ## Run de référence
 
@@ -169,3 +169,25 @@ La localisation d'un dataset BigQuery ne peut pas être changée après sa créa
 - `dbt build --select stg_professionnelles` termine avec succès et les tests du modèle passent.
 
 La correction de la localisation et son exécution n'ont pas encore été confirmées.
+
+## 6. Git — push rejeté car la branche locale était en retard
+
+**Message observé le 28 novembre 2026**
+
+```text
+! [rejected] main -> main (non-fast-forward)
+error: failed to push some refs
+```
+
+Le push a été refusé parce que `origin/main` contenait des commits absents de la branche locale. Au moment du premier diagnostic, la branche locale avait deux commits d'avance et deux de retard ; après récupération des derniers commits distants, elle en avait trois de retard. Le répertoire de travail contenait aussi des modifications locales dans `README.md` et `learning.md`.
+
+**Résolution**
+
+1. Mettre de côté les modifications locales avec `git stash` avant d'intégrer les commits distants.
+2. Depuis la racine du dépôt, exécuter `git pull --rebase origin main` pour rejouer les commits locaux après les commits distants.
+3. Lors de `git stash pop`, résoudre le conflit dans `README.md`. Les deux versions contenaient la même phrase ; les marqueurs de conflit et la copie en double ont été retirés, puis le fichier a été ajouté à l'index.
+4. Pousser avec `git push origin main`, sans forcer la mise à jour de la branche.
+
+**Résultat**
+
+Le push a réussi : `main` a été mis à jour sur GitHub (`a7c2172..39016fc`). Les six objets Git LFS attendus ont également été transférés (194 Ko). Après le push, le stash était encore conservé et `README.md` présentait une modification indexée correspondant à une ligne vide finale ; vérifier ces éléments avant de supprimer le stash ou de créer un autre commit.

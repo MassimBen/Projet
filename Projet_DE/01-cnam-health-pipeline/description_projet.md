@@ -10,6 +10,12 @@ Ce projet met en place un pipeline ELT avec Bruin et Google Cloud Platform. Il c
 
 La destination BigQuery est le dataset `cnam`, dans le projet GCP `cnam-pipeline`.
 
+## Partie dbt
+
+Le projet dbt est situé dans [`dbt/cnam-pipeline/`](./dbt/cnam-pipeline/). Cette partie permettra de transformer les tables chargées dans BigQuery avec Bruin en modèles staging, intermédiaires et marts.
+
+Les transformations dbt seront complétées progressivement.
+
 ## Sources de données
 
 ### Dépenses 2025 — fichiers CSV
@@ -129,3 +135,11 @@ Comparer les nombres de lignes et les colonnes obtenus aux sources et aux schém
 - Une erreur HTTP, une modification de schéma de l'API ou un changement du séparateur peut faire échouer les assets Python ; consulter le journal du run pour le message détaillé.
 - Les fichiers mensuels peuvent être volumineux : prévoir suffisamment d'espace disque et vérifier les téléchargements avant fusion.
 - Les pages et données sources officielles peuvent changer ; confirmer le millésime et les définitions de données au moment du téléchargement.
+
+## Partie dbt
+
+Le projet dbt est situé dans [`dbt/cnam-pipeline/`](./dbt/cnam-pipeline/).
+Cette partie permettra de transformer les tables chargées dans BigQuery avec
+Bruin en modèles staging, intermédiaires et marts.
+
+Les transformations dbt seront complétées progressivement.

@@ -10,3 +10,19 @@
 -- 6. Ne pas agréger les mesures avant d'avoir confirmé leurs définitions et le grain des lignes dans le dictionnaire CNAM.
 -- 7. Identifier les doublons au grain défini et documenter toute règle de dédoublonnage.
 -- 8. Comparer les nombres de lignes et les totaux de contrôle au staging, par période.
+
+with depenses as (
+    select periode_soins,
+           periode_remboursement,
+           indicateur_travailleur_independant,
+           code_nature_prestation,
+           taux_remboursement,
+           montant_remboursement,
+           montant_depassement,
+           montant_base_remboursement,
+           nombre_actes,
+           coefficient_activite
+ from {{ ref('stg_depenses') }}
+)
+
+select * from depenses

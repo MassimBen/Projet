@@ -9,8 +9,9 @@ sources:
     tables:
       - name: professionnelle
         description: >-
-          Données sur les professionnels de santé et leur patientèle.
-      - name: comorbidités
+          Indicateurs annuels de patientèle des professionnels de santé auprès
+          des médecins traitants, aux niveaux national, régional et départemental.
+      - name: comorbidites
         description: Données relatives aux comorbidités.
       - name: depenses_2025
         description: Dépenses de soins de ville pour l'année 2025 (janvier-avril 2025).

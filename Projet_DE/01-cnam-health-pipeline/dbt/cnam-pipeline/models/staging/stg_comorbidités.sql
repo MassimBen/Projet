@@ -6,7 +6,7 @@ with source_comorbidite as (
         patho_niv1,
         patho_niv2,
         patho_niv3,
-        top as top_pathologie,
+        `top` as top_pathologie,
         comorbidite,
         libelle_comorbidite,
         ncomorb,
@@ -16,7 +16,7 @@ with source_comorbidite as (
         patho_niv2_comorb,
         patho_niv3_comorb,
         niveau_prioritaire
-    from {{ source('cnam', 'comorbidités') }}
+    from {{ source('cnam', 'comorbidites') }}
 )
 
 select

@@ -1,43 +1,57 @@
+version: 2
+
 models:
   - name: stg_comorbidités
-    description: List of open locations with basic cleaning and transformation applied, one row per location.
+    description: >
+      Indicateurs annuels de comorbidités issus de la source CNAM, aux niveaux
+      national, régional et départemental.
     columns:
-      - name: location_id
-        description: The unique key for each location.
+      - name: annee
+        description: Année de référence de l'observation.
         data_tests:
           - not_null
-          - unique
-
-unit_tests:
-  - name: test_does_location_opened_at_trunc_to_date
-    description: "Check that opened_at timestamp is properly truncated to a date."
-    model: stg_comorbidités
-    given:
-      - input: ref('raw_stores')
-        rows:
-          - {
-              id: 1,
-              name: "Vice City",
-              tax_rate: 0.2,
-              opened_at: "2016-09-01T00:00:00",
-            }
-          - {
-              id: 2,
-              name: "San Andreas",
-              tax_rate: 0.1,
-              opened_at: "2079-10-27T23:59:59.9999",
-            }
-    expect:
-      rows:
-        - {
-            location_id: 1,
-            location_name: "Vice City",
-            tax_rate: 0.2,
-            opened_date: "2016-09-01",
-          }
-        - {
-            location_id: 2,
-            location_name: "San Andreas",
-            tax_rate: 0.1,
-            opened_date: "2079-10-27",
-          }
+      - name: code_region
+        description: Code de région converti en texte; 99 désigne le niveau national.
+        data_tests:
+          - not_null
+      - name: code_departement
+        description: Code de département converti en texte; 999 désigne le niveau national.
+        data_tests:
+          - not_null
+      - name: patho_niv1
+        description: Premier niveau de classification de la pathologie étudiée.
+      - name: patho_niv2
+        description: Deuxième niveau de classification de la pathologie étudiée.
+      - name: patho_niv3
+        description: Troisième niveau de classification de la pathologie étudiée.
+      - name: top_pathologie
+        description: Libellé technique de la pathologie ou prise en charge étudiée.
+      - name: comorbidite
+        description: Libellé technique de la comorbidité associée.
+      - name: libelle_comorbidite
+        description: Libellé descriptif de la comorbidité associée.
+      - name: ncomorb
+        description: Effectif pris en charge pour la comorbidité associée.
+        data_tests:
+          - not_null
+          - dbt_utils.expression_is_true:
+              arguments:
+                expression: ">= 0"
+      - name: ntop
+        description: Effectif pris en charge pour la pathologie ou prise en charge étudiée.
+        data_tests:
+          - not_null
+          - dbt_utils.expression_is_true:
+              arguments:
+                expression: ">= 0"
+      - name: proportion_comorb
+        description: Proportion publiée entre l'effectif comorbide et l'effectif de référence.
+      - name: patho_niv1_comorb
+        description: Premier niveau de classification de la pathologie associée à la comorbidité.
+      - name: patho_niv2_comorb
+        description: Deuxième niveau de classification de la pathologie associée à la comorbidité.
+      - name: patho_niv3_comorb
+        description: Troisième niveau de classification de la pathologie associée à la comorbidité.
+      - name: niveau_prioritaire
+        description: Niveau prioritaire associé, selon la nomenclature de la source.
+       

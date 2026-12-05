@@ -1,27 +1,32 @@
 models:
   - name: stg_professionnelles
-    description: Patientèle annuelle des professionnels de santé, nettoyée depuis la
-      source CNAM.
+    description: >
+      Indicateurs annuels de patientèle des professionnels de santé, nettoyés depuis
+      la source CNAM aux niveaux national, régional et départemental.
 
     columns:
       - name: annee
-        description: Année de référence.
+        description: Année civile de référence de l'indicateur.
         data_tests:
           - not_null
       - name: profession_sante
-        description: La professionelle de santé.
+        description: Profession de santé concernée par l'indicateur.
         data_tests:
           - not_null
       - name: code_region
-        description: Le code de la région.
+        description: Code ou identifiant de la région, conservé sous forme textuelle.
         data_tests:
           - not_null
+      - name: libelle_region
+        description: Libellé officiel de la région associée au code régional.
       - name: code_departement
-        description: Le code du département.
+        description: Code ou identifiant du département, conservé sous forme textuelle.
         data_tests:
-          - not_null 
+          - not_null
+      - name: libelle_departement
+        description: Libellé officiel du département associé au code départemental.
       - name: nombre_patients_medecin_traitant
-        description: Le nombre de patients suivis par un médecin traitant.
+        description: Nombre moyen de patients ayant déclaré un médecin traitant.
         data_tests:
           - not_null
           - dbt_utils.expression_is_true:
@@ -29,7 +34,10 @@ models:
                 expression: ">= 0"
     
       - name: taux_evolution_annuel
-        description: Le taux d'évolution annuel.
+        description: >
+          Taux d'évolution annuel publié par la CNAM, pouvant contenir des modalités
+          textuelles telles que NS ou NC.
       - name: taux_evolution_annuel_valeur
-        description: La valeur du taux d'évolution annuel.
-          - unique
+        description: >
+          Valeur numérique du taux d'évolution annuel lorsqu'elle est disponible;
+          les modalités non numériques restent documentées dans taux_evolution_annuel.

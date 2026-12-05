@@ -1,11 +1,77 @@
+version: 2
+
 models:
   - name: stg_depenses
     description: >
-      Depenses de soins de ville pour l'année 2025 (janvier-avril 2025). 
-      
+      Dépenses de soins de ville pour l'année 2025, de janvier à avril.
     columns:
-      - name: supply_uuid
-        description: The unique key of our supplies per cost.
+      - name: periode_remboursement
+        description: Période de remboursement, généralement au format AAAAMM.
+      - name: periode_soins
+        description: Période de soins, généralement au format AAAAMM.
+      - name: code_prestation_top
+        description: Code du regroupement de prestation facturée.
+      - name: libelle_prestation_top
+        description: Libellé du regroupement de prestation facturée.
+      - name: code_serie
+        description: Code de série de la prestation.
+      - name: libelle_serie
+        description: Libellé de série de la prestation.
+      - name: code_nature_prestation
+        description: Code de la nature de la prestation.
+      - name: libelle_nature_prestation
+        description: Libellé de la nature de la prestation.
+      - name: code_nature_assurance
+        description: Code de la nature d'assurance ou du risque pris en charge.
+      - name: libelle_nature_assurance
+        description: Libellé de la nature d'assurance ou du risque pris en charge.
+      - name: code_complement
+        description: Code du complément associé à la prestation.
+      - name: libelle_complement
+        description: Libellé du complément associé à la prestation.
+      - name: taux_remboursement
+        description: Taux de remboursement fourni par la source.
         data_tests:
           - not_null
-          - unique
+          - accepted_values:
+              arguments:
+                values: ['0', '0.15', '0.30', '0.35', '0.40', '0.45', '0.50', '0.55', '0.60', '0.65', '0.70', '0.75', '0.80', '0.85', '0.90', '1']
+      - name: code_specialite_prescripteur
+        description: Code de spécialité du professionnel prescripteur.
+      - name: libelle_specialite_prescripteur
+        description: Libellé de spécialité du professionnel prescripteur.
+      - name: code_specialite_prescripteur_niveau_1
+        description: Code de spécialité de niveau 1 du professionnel prescripteur.
+      - name: libelle_specialite_prescripteur_niveau_1
+        description: Libellé de spécialité de niveau 1 du professionnel prescripteur.
+      - name: code_statut_juridique_prescripteur
+        description: Code du statut juridique du professionnel prescripteur.
+      - name: libelle_statut_juridique_prescripteur
+        description: Libellé du statut juridique du professionnel prescripteur.
+      - name: code_specialite_executant
+        description: Code de spécialité du professionnel exécutant.
+      - name: libelle_specialite_executant
+        description: Libellé de spécialité du professionnel exécutant.
+      - name: code_specialite_executant_niveau_1
+        description: Code de spécialité de niveau 1 du professionnel exécutant.
+      - name: libelle_specialite_executant_niveau_1
+        description: Libellé de spécialité de niveau 1 du professionnel exécutant.
+      - name: code_statut_juridique_executant
+        description: Code du statut juridique du professionnel exécutant.
+      - name: libelle_statut_juridique_executant
+        description: Libellé du statut juridique du professionnel exécutant.
+      - name: montant_remboursement
+        description: Montant remboursé par l'Assurance Maladie.
+        data_tests:
+          - not_null
+          - dbt_utils.expression_is_true:
+              arguments:
+                expression: ">= 0"
+      - name: montant_reconnu
+        description: Montant reconnu, selon la définition de la source.
+      - name: montant_depense
+        description: Montant de dépense, selon la définition de la source.
+      - name: nombre_actes
+        description: Nombre d'actes associé à l'agrégat.
+      - name: coefficient_activite
+        description: Coefficient d'activité associé à l'agrégat.

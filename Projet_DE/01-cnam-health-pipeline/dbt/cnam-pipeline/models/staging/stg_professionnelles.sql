@@ -1,3 +1,7 @@
+-- Nettoyage des indicateurs de patientèle issus de la source CNAM.
+-- Les codes régionaux et départementaux sont convertis en texte afin de préserver les zéros initiaux.
+-- Le taux publié est conservé tel quel; sa version numérique sert aux calculs lorsqu'elle est disponible.
+
 with source_professionnelle as (
     select
         annee,

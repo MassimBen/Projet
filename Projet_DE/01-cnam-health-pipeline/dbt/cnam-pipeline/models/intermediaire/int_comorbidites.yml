@@ -5,13 +5,25 @@ models:
     description: >
       Préparation analytique des effectifs et proportions de comorbidités par année,
       territoire et niveaux de pathologie; le grain exact est à confirmer.
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns:
+              - annee
+              - code_region
+              - code_departement
+              - patho_niv1
+              - patho_niv2
+              - patho_niv3
     columns:
       - name: annee
         description: Année de référence de l'observation.
       - name: code_region
         description: Code régional; 99 représente le niveau national selon la source.
+        data_tests:
       - name: code_departement
         description: Code départemental; 999 représente le niveau national selon la source.
+        data_tests:
       - name: patho_niv1
         description: Premier niveau de classification de la pathologie étudiée.
       - name: patho_niv2
@@ -24,5 +36,18 @@ models:
         description: Effectif pris en charge pour la comorbidité associée.
       - name: ntop
         description: Effectif pris en charge pour la pathologie ou prise en charge étudiée.
-      - name: proportion_comorb
-        description: Proportion publiée; vérifier son calcul et son dénominateur.
+      - name: proportion_comorb_publiee
+        description: >
+          Proportion publiée par la source CNAM, conservée pour comparaison
+          avec le ratio recalculé.
+        data_tests:
+            - dbt_utils.expression_is_true:
+                arguments:
+                  expression: ">= 0"
+      - name: proportion_comorb_calculee
+        description: >
+          Ratio calculé comme ncomorb / ntop; reste nul si ntop est nul ou absent.
+        data_tests:
+            - dbt_utils.expression_is_true:
+                arguments:
+                  expression: ">= 0"
