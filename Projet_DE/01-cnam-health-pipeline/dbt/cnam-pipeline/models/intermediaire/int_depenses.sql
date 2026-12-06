@@ -16,6 +16,7 @@ with depenses as (
            periode_remboursement,
            indicateur_travailleur_independant,
            code_nature_prestation,
+           libelle_nature_prestation,
            taux_remboursement,
            montant_remboursement,
            montant_depassement,

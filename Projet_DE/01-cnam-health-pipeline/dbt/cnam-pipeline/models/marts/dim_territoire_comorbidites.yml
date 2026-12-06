@@ -1,0 +1,15 @@
+version: 2
+
+models:
+  - name: dim_territoire_comorbidites
+    description: >
+      Dimension des territoires de comorbidités.
+    columns:
+      - name: code_region
+        description: Code régional; 99 représente le niveau national selon la source.
+        data_tests:
+          - not_null
+      - name: code_departement
+        description: Code départemental; 999 représente le niveau national selon la source.
+        data_tests:
+          - not_null

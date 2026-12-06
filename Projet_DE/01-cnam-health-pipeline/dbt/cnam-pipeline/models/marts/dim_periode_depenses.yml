@@ -1,0 +1,16 @@
+version: 2
+
+models:
+  - name: dim_periode_depenses
+    description: >
+      Dimension destinée à l'analyse des périodes de dépenses.
+    columns:
+      - name: periode_remboursement
+        description: Période de remboursement issue de la source.
+        data_tests:
+          - not_null
+      - name: periode_soins
+        description: Période de soins issue de la source.
+        data_tests:
+          - not_null
+      

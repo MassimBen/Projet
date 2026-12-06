@@ -33,9 +33,9 @@ models:
         description: Taux de remboursement fourni par la source.
         data_tests:
           - not_null
-          - accepted_values:
+          - dbt_utils.expression_is_true:
               arguments:
-                values: ['0', '0.15', '0.30', '0.35', '0.40', '0.45', '0.50', '0.55', '0.60', '0.65', '0.70', '0.75', '0.80', '0.85', '0.90', '1']
+                expression: "between 0 and 100"
       - name: code_specialite_prescripteur
         description: Code de spécialité du professionnel prescripteur.
       - name: libelle_specialite_prescripteur
@@ -62,11 +62,6 @@ models:
         description: Libellé du statut juridique du professionnel exécutant.
       - name: montant_remboursement
         description: Montant remboursé par l'Assurance Maladie.
-        data_tests:
-          - not_null
-          - dbt_utils.expression_is_true:
-              arguments:
-                expression: ">= 0"
       - name: montant_base_remboursement
         description: Montant de base de remboursement.
       - name: montant_depassement

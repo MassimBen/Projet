@@ -1,0 +1,11 @@
+version: 2
+
+models:
+  - name: dim_professionnelles
+    description: Dimension des professions de santé distinctes présentes dans les données.
+    columns:
+      - name: profession_sante
+        description: Profession de santé publiée par la source CNAM.
+        data_tests:
+          - not_null
+          - unique

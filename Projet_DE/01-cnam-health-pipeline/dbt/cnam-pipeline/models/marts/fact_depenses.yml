@@ -1,0 +1,34 @@
+version: 2
+
+models:
+  - name: fact_depenses
+    description: >
+      Table de faits au grain des lignes du modèle int_depenses, sans agrégation.
+      Le grain métier source et les unités des mesures restent à confirmer.
+    columns:
+      - name: periode_soins
+        description: Période à laquelle les soins se rapportent.
+        data_tests:
+          - not_null
+      - name: periode_remboursement
+        description: Période de remboursement, distincte de la période de soins.
+        data_tests:
+          - not_null
+      - name: indicateur_travailleur_independant
+        description: Attribut catégoriel indiquant le statut de travailleur indépendant.
+      - name: code_nature_prestation
+        description: Code de nature de prestation.
+      - name: libelle_nature_prestation
+        description: Libellé de nature de prestation associé au code source.
+      - name: taux_remboursement
+        description: Taux de remboursement entre 0 et 100; ne pas sommer.
+      - name: montant_remboursement
+        description: Mesure monétaire; confirmer l'unité avant agrégation.
+      - name: montant_base_remboursement
+        description: Mesure monétaire; confirmer l'unité avant agrégation.
+      - name: montant_depassement
+        description: Mesure monétaire; confirmer l'unité avant agrégation.
+      - name: nombre_actes
+        description: Mesure de volume; valider son grain avant agrégation.
+      - name: coefficient_activite
+        description: Coefficient fourni par la source; ne pas agréger avant confirmation métier.

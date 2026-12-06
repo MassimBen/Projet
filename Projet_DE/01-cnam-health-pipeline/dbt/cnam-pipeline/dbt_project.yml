@@ -22,4 +22,5 @@ models:
       +materialized: view
     marts:
       +materialized: table
-      +enabled: false
+      +enabled: true
+      +schema: marts

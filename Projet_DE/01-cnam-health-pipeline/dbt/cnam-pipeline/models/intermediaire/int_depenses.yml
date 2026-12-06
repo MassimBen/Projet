@@ -8,14 +8,24 @@ models:
     columns:
       - name: periode_remboursement
         description: Période de remboursement issue de la source; valider le format avant conversion.
+        data_tests:
+          - not_null
       - name: periode_soins
         description: Période de soins issue de la source; valider le format avant conversion.
+        data_tests:
+          - not_null
       - name: indicateur_travailleur_independant
         description: Indicateur du statut de travailleur indépendant.
       - name: code_nature_prestation
         description: Code de nature de la prestation.
+      - name: libelle_nature_prestation
+        description: Libellé de la nature de la prestation associé au code.
       - name: taux_remboursement
         description: Taux de remboursement publié par la source.
+        data_tests:
+          - dbt_utils.expression_is_true:
+              arguments:
+                expression: "between 0 and 100"
       - name: montant_remboursement
         description: Mesure monétaire dont l'unité doit être confirmée dans le dictionnaire.
       - name: montant_base_remboursement

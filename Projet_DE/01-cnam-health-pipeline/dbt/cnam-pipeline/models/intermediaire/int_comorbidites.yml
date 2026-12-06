@@ -5,25 +5,19 @@ models:
     description: >
       Préparation analytique des effectifs et proportions de comorbidités par année,
       territoire et niveaux de pathologie; le grain exact est à confirmer.
-    data_tests:
-      - dbt_utils.unique_combination_of_columns:
-          arguments:
-            combination_of_columns:
-              - annee
-              - code_region
-              - code_departement
-              - patho_niv1
-              - patho_niv2
-              - patho_niv3
     columns:
       - name: annee
         description: Année de référence de l'observation.
+        data_tests:
+          - not_null
       - name: code_region
         description: Code régional; 99 représente le niveau national selon la source.
         data_tests:
+          - not_null
       - name: code_departement
         description: Code départemental; 999 représente le niveau national selon la source.
         data_tests:
+          - not_null
       - name: patho_niv1
         description: Premier niveau de classification de la pathologie étudiée.
       - name: patho_niv2

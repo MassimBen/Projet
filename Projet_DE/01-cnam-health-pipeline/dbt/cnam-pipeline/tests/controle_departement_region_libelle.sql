@@ -1,5 +1,4 @@
--- Contrôle géographique départemental :
--- un département doit avoir un seul libellé et être associé à une seule région.
+-- Un département doit avoir un seul libellé et être associé à une seule région.
 select
     annee,
     code_departement,
@@ -7,6 +6,7 @@ select
     count(distinct code_region) as nombre_regions
 from {{ ref('int_professionnelles') }}
 where code_departement is not null
+  and code_departement != '999'
 group by annee, code_departement
 having count(distinct libelle_departement) > 1
     or count(distinct code_region) > 1

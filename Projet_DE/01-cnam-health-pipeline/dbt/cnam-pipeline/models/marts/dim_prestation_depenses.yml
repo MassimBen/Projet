@@ -1,0 +1,10 @@
+version: 2
+
+models:
+  - name: dim_prestation_depenses
+    description: Dimension des prestations de dépenses
+    columns:
+      - name: code_nature_prestation
+        description: Code de nature de la prestation
+      - name: libelle_nature_prestation
+        description: Libellé de la nature de la prestation associé au code

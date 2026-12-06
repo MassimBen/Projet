@@ -1,0 +1,47 @@
+version: 2
+
+models:
+  - name: fact_comorbidites
+    description: >
+      Table de faits reprenant les lignes du modèle int_comorbidites sans agrégation.
+    columns:
+      - name: annee
+        description: Année de référence de l'observation.
+        data_tests:
+          - not_null
+      - name: code_region
+        description: Code régional; 99 représente le niveau national selon la source.
+        data_tests:
+          - not_null
+      - name: code_departement
+        description: Code départemental; 999 représente le niveau national selon la source.
+        data_tests:
+          - not_null
+      - name: patho_niv1
+        description: Premier niveau de classification de la pathologie étudiée.
+      - name: patho_niv2
+        description: Deuxième niveau de classification de la pathologie étudiée.
+      - name: patho_niv3
+        description: Troisième niveau de classification de la pathologie étudiée.
+      - name: top_pathologie
+        description: Libellé de la pathologie ou prise en charge étudiée.
+      - name: comorbidite
+        description: Code ou libellé technique de la comorbidité associée.
+      - name: libelle_comorbidite
+        description: Libellé descriptif de la comorbidité associée.
+      - name: ncomorb
+        description: Effectif pris en charge pour la comorbidité.
+      - name: ntop
+        description: Effectif pris en charge pour la pathologie ou prise en charge.
+      - name: proportion_comorb_publiee
+        description: Proportion publiée par la source; ne pas sommer.
+      - name: proportion_comorb_calculee
+        description: Ratio recalculé; ne pas sommer.
+      - name: patho_niv1_comorb
+        description: Premier niveau de classification de la pathologie associée à la comorbidité.
+      - name: patho_niv2_comorb
+        description: Deuxième niveau de classification de la pathologie associée à la comorbidité.
+      - name: patho_niv3_comorb
+        description: Troisième niveau de classification de la pathologie associée à la comorbidité.
+      - name: niveau_prioritaire
+        description: Niveau prioritaire associé, selon la nomenclature de la source.

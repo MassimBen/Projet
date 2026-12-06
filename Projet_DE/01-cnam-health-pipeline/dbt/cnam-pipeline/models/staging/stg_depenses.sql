@@ -12,7 +12,7 @@ with source_depenses as (
         l_asu_nat as libelle_nature_assurance,
         cpl_cod as code_complement,
         l_cpl_cod as libelle_complement,
-        rem_tau as taux_remboursement,
+        safe_cast(rem_tau as numeric) as taux_remboursement,
         pre_spe as code_specialite_prescripteur,
         l_pre_spe as libelle_specialite_prescripteur,
         pre_spe1 as code_specialite_prescripteur_niveau_1,
@@ -25,11 +25,11 @@ with source_depenses as (
         l_exe_spe1 as libelle_specialite_executant_niveau_1,
         exe_stj1 as code_statut_juridique_executant,
         l_exe_stj1 as libelle_statut_juridique_executant,
-        rem_mon as montant_remboursement,
-        rec_mon as montant_base_remboursement,
-        dep_mon as montant_depassement,
-        act_dnb as nombre_actes,
-        act_coe as coefficient_activite
+        safe_cast(replace(rem_mon, ',', '.') as numeric) as montant_remboursement,
+        safe_cast(replace(rec_mon, ',', '.') as numeric) as montant_base_remboursement,
+        safe_cast(replace(dep_mon, ',', '.') as numeric) as montant_depassement,
+        safe_cast(act_dnb as numeric) as nombre_actes,
+        safe_cast(act_coe as numeric) as coefficient_activite
     from {{ source('cnam', 'depenses_2025') }}
 )
 

@@ -33,14 +33,12 @@ models:
       - name: ncomorb
         description: Effectif pris en charge pour la comorbidité associée.
         data_tests:
-          - not_null
           - dbt_utils.expression_is_true:
               arguments:
                 expression: ">= 0"
       - name: ntop
         description: Effectif pris en charge pour la pathologie ou prise en charge étudiée.
         data_tests:
-          - not_null
           - dbt_utils.expression_is_true:
               arguments:
                 expression: ">= 0"

@@ -1,15 +1,27 @@
 version: 2
 
 models:
-  - name: mart_professionnelles
+  - name: fact_professionnelles
     description: >
-      Indicateurs de patientèle annuelle des professionnels de santé destinés à la restitution.
-      Le grain doit combiner explicitement l'année, la profession et le niveau géographique retenu.
+      Table de faits de patientèle au grain année, profession, région et département.
+      Les niveaux territoriaux ne doivent pas être additionnés entre eux.
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns:
+              - annee
+              - profession_sante
+              - code_region
+              - code_departement
     columns:
       - name: annee
         description: Année civile de référence de l'indicateur.
+        data_tests:
+          - not_null
       - name: profession_sante
         description: Profession de santé concernée par la patientèle publiée.
+        data_tests:
+          - not_null
       - name: code_region
         description: Code de région lorsque le niveau régional est retenu.
       - name: code_departement
