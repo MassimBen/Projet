@@ -191,3 +191,98 @@ Le push a été refusé parce que `origin/main` contenait des commits absents de
 **Résultat**
 
 Le push a réussi : `main` a été mis à jour sur GitHub (`a7c2172..39016fc`). Les six objets Git LFS attendus ont également été transférés (194 Ko). Après le push, le stash était encore conservé et `README.md` présentait une modification indexée correspondant à une ligne vide finale ; vérifier ces éléments avant de supprimer le stash ou de créer un autre commit.
+
+## 7. dbt — tests invalides et conversions numériques des données CNAM
+
+**Date :** 6 décembre 2026
+
+**Problème constaté**
+
+Plusieurs validations dbt étaient mal configurées ou ne correspondaient pas aux données réelles :
+
+- La propriété `data_test` était utilisée dans certains fichiers YAML au lieu de `data_tests`.
+- Le test `dbt_utils.expression_is_between` n'est pas disponible dans la version installée de `dbt-utils`.
+- Plusieurs tests d'expression utilisaient une syntaxe adaptée à une colonne mais répétaient le nom de la colonne dans l'expression, ce qui générait des requêtes BigQuery invalides.
+- Les montants provenaient de la source sous forme textuelle contenant une virgule décimale.
+- Le taux de remboursement était affiché par la source avec une échelle de 0 à 100, et non de 0 à 1.
+- Les lignes de comorbidités réalisaient plusieurs doublons sur le grain initialement proposé, basé uniquement sur l'année, les territoires et les trois niveaux de pathologie.
+- Le code départemental `999` représente le niveau national et ne devait pas être soumis au même contrôle qu'un département réel.
+- Certains `ncomorb` et `ntop` de comorbidités étaient absents. Les tests `not_null` étaient donc trop stricts avant confirmation de leur signification métier.
+- Les montants négatifs existaient dans les données. Il n'est pas encore certain qu'ils soient tous des anomalies ; ils ont été conservés sans test métier définitif.
+
+**Corrections apportées**
+
+### 1. Correction de la syntaxe des tests
+
+Les clés ont été remplacées par `data_tests`. Les expressions dbt-utils ont été utilisées avec une syntaxe compatible avec le test `expression_is_true`.
+
+Exemple :
+
+```yaml
+data_tests:
+  - dbt_utils.expression_is_true:
+      arguments:
+        expression: ">= 0"
+```
+
+Dans ce cas, dbt fournit automatiquement le nom de la colonne testée devant l'expression.
+
+### 2. Conversion sécurisée des données numériques
+
+Dans [`stg_depenses.sql`](./Projet_DE/01-cnam-health-pipeline/dbt/cnam-pipeline/models/staging/stg_depenses.sql), les montants sont normalisés avec `replace` puis convertis avec `SAFE_CAST` :
+
+```sql
+safe_cast(replace(rem_mon, ',', '.') as numeric) as montant_remboursement
+```
+
+`replace` transforme une virgule décimale en point décimal. `SAFE_CAST` tente la conversion vers `NUMERIC` :
+
+- une valeur comme `"30,00"` devient `30.00` ;
+- une valeur comme `"-1,00"` devient `-1.00` ;
+- une valeur invalide devient `NULL` au lieu de provoquer l'arrêt de la requête.
+
+Les montants invalides peuvent être détectés ensuite avec un contrôle `not_null` ou un test métier spécifique.
+
+Le taux a également été converti en nombre :
+
+```sql
+safe_cast(rem_tau as numeric) as taux_remboursement
+```
+
+Son test a été adapté à l'échelle observée :
+
+```yaml
+expression: "between 0 and 100"
+```
+
+### 3. Tests métier ajustés
+
+- Les tests géographiques des professionnels ont été conservés.
+- Le test département/région exclut désormais le code national `999`.
+- Le test d'unicité proposé pour les comorbidités a été retiré, son grain exact n'étant pas confirmé.
+- Les tests `not_null` sur `ncomorb` et `ntop` ont été retirés des comorbidités jusqu'à validation de leur signification.
+- Les tests stricts sur les montants négatifs et sur `nombre_actes` ont été retirés provisoirement.
+- Les tests `not_null` ont été conservés pour les colonnes dont l'identité est essentielle, comme les années, codes géographiques et professions.
+
+### 4. Déplacement des tests de cohérence géographique
+
+Les deux fichiers singuliers étaient placés sous `models/test/`, où dbt ne les considérait pas comme des tests. Ils ont été déplacés dans [`tests/`](./Projet_DE/01-cnam-health-pipeline/dbt/cnam-pipeline/tests/) :
+
+- `controle_region_libelle.sql`
+- `controle_departement_region_libelle.sql`
+
+Ce dossier est reconnu par dbt comme emplacement standard des tests singuliers.
+
+**Résultat**
+
+Après les corrections, `dbt build --profiles-dir C:\Users\massi\.dbt` a été exécuté avec succès :
+
+```text
+Summary: 42 total | 42 success
+```
+
+La suite vérifie actuellement **42 tests réussis**. Les montants négatifs, les montants invalides et le grain final des comorbidités restent à documenter avec les données métier avant de créer des règles plus strictes.
+
+### Assistance par intelligence artificielle
+
+Une IA a été utilisée comme aide à l'analyse des erreurs dbt, à la proposition de corrections des tests et conversions, ainsi qu'à la rédaction de cette documentation. Les changements proposés ont été vérifiés avec `dbt build` ; cette validation technique ne remplace pas la validation métier. Le pipeline n'intègre pas de fonctionnalité d'IA à l'exécution, et les hypothèses relatives aux montants, aux taux et au grain des données doivent encore être confirmées à partir de la documentation CNAM.
