@@ -12,9 +12,144 @@ La destination BigQuery est le dataset `cnam`, dans le projet GCP `cnam-pipeline
 
 ## Partie dbt
 
-Le projet dbt est situé dans [`dbt/cnam-pipeline/`](./dbt/cnam-pipeline/). Cette partie permettra de transformer les tables chargées dans BigQuery avec Bruin en modèles staging, intermédiaires et marts.
+Le projet dbt est situé dans [`dbt/cnam-pipeline/`](./dbt/cnam-pipeline/). Il transforme les tables chargées dans BigQuery par Bruin. Le profil utilisé est `cnam-pipeline`, déclaré dans `dbt_project.yml`.
 
-Les transformations dbt seront complétées progressivement.
+### Organisation des modèles
+
+- [`models/staging/`](./dbt/cnam-pipeline/models/staging/) décrit les sources BigQuery et prépare leurs colonnes. Les modèles staging sont éphémères et ne créent pas de relations BigQuery.
+- [`models/intermediate/`](./dbt/cnam-pipeline/models/intermediate/) prépare les données pour l'analyse et conserve les indicateurs publiés. Le grain et les règles d'agrégation doivent être validés avant de sommer les mesures.
+- [`models/marts/`](./dbt/cnam-pipeline/models/marts/) contient les tables de faits et les dimensions d'analyse. Les modèles marts sont activés et matérialisés en tables.
+- [`tests/`](./dbt/cnam-pipeline/tests/) contient les tests singuliers SQL ; les tests génériques et descriptions de colonnes sont déclarés dans les fichiers YAML des modèles.
+
+Les faits actuellement définis sont `fact_depenses`, `fact_professionnelles` et `fact_comorbidites`. Les dimensions comprennent `dim_periode`, `dim_prestation`, `dim_professionnelles`, `dim_territoire_professionnelles`, `dim_pathologie` et `dim_territoire_comorbidites`. Les faits conservent les colonnes des modèles intermédiaires sans agrégation. Les dimensions existent séparément ; les faits ne les relient pas encore avec des clés étrangères dbt.
+
+Les couches staging et intermediate sont configurées en matérialisation `ephemeral` : dbt les incorpore comme CTE dans les modèles dépendants, sans créer de vues ou de tables BigQuery pour ces couches. Seuls les marts sont matérialisés en tables.
+
+### Schémas BigQuery
+
+Les tables sources Bruin se trouvent dans le dataset `cnam`. Les modèles staging/intermediate sont éphémères et ne produisent pas de dataset. La configuration `+schema: marts` des modèles marts utilise la règle de nommage dbt par défaut : avec le schéma cible `cnam`, le dataset de sortie est `cnam_marts`. La localisation BigQuery du projet est `EU`.
+
+### Exécuter et tester dbt
+
+Depuis la racine de `01-cnam-health-pipeline`, dans PowerShell :
+
+```powershell
+Set-Location .\dbt\cnam-pipeline
+dbt debug
+dbt deps
+dbt parse
+dbt compile
+dbt build --profiles-dir "$HOME\.dbt"
+```
+
+- `dbt debug` vérifie la configuration du profil et la connexion.
+- `dbt deps` installe les paquets déclarés par le projet.
+- `dbt parse` vérifie la structure et les configurations, sans exécuter les modèles.
+- `dbt compile` génère le SQL rendu dans `target/compiled/`, sans construire les tables.
+- `dbt build` exécute les seeds, modèles et tests sélectionnés. Il écrit dans BigQuery : vérifier le profil et l'environnement avant de le lancer.
+- `dbt test` exécute les tests des relations déjà construites, sans reconstruire les modèles.
+
+Le profil doit être disponible dans `%USERPROFILE%\.dbt\profiles.yml`. Ne pas ajouter ce fichier ni les clés d'authentification au dépôt.
+
+Après un build, générer la documentation interactive avec `dbt docs generate`, puis la consulter avec `dbt docs serve`.
+
+### Questions analytiques et requêtes de vérification
+
+Les exemples ci-dessous interrogent directement les tables de faits construites dans `cnam_marts`. Ils visent à vérifier que les colonnes produites permettent de répondre aux questions, sans mélanger les niveaux géographiques.
+
+#### Patientèle par profession et territoire
+
+**Question :** pour une profession et une année données, la patientèle moyenne publiée varie-t-elle entre régions ou départements ?
+
+Le jeu `patientele-medecintraitant-generalistes-annuelle` publie un nombre moyen de patients ayant déclaré un médecin traitant ; il ne fournit pas un décompte du nombre de professionnels. La comparaison décrit une association avec le territoire, pas une preuve que le territoire cause la variation.
+
+```sql
+-- Lignes régionales : le code département 999 représente l'agrégat régional.
+select
+    annee,
+    profession_sante,
+    code_region,
+    libelle_region,
+    nombre_patients_medecin_traitant,
+    taux_evolution_annuel,
+    taux_evolution_annuel_valeur
+from `cnam-pipeline.cnam_marts.fact_professionnelles`
+where code_region != '99'
+  and code_departement = '999'
+order by annee, profession_sante, code_region;
+```
+
+```sql
+-- Lignes départementales : exclure l'agrégat national/régional.
+select
+    annee,
+    profession_sante,
+    code_region,
+    code_departement,
+    libelle_region,
+    libelle_departement,
+    nombre_patients_medecin_traitant,
+    taux_evolution_annuel,
+    taux_evolution_annuel_valeur
+from `cnam-pipeline.cnam_marts.fact_professionnelles`
+where code_region != '99'
+  and code_departement != '999'
+order by annee, profession_sante, code_region, code_departement;
+```
+
+Les lignes nationales, régionales et départementales sont imbriquées : ne pas les additionner ensemble. La mesure publiée peut être comparée ou visualisée au niveau géographique voulu, sans la sommer comme un nombre de professionnels.
+
+#### Proportion de comorbidités par territoire
+
+**Question :** quelles proportions publiées de comorbidités observe-t-on par région ou département, en conservant les niveaux de pathologie disponibles ?
+
+```sql
+-- Toutes les lignes de classification aux niveaux régionaux.
+select
+    annee,
+    code_region,
+    patho_niv1,
+    patho_niv2,
+    patho_niv3,
+    top_pathologie,
+    comorbidite,
+    libelle_comorbidite,
+    proportion_comorb_publiee
+from `cnam-pipeline.cnam_marts.fact_comorbidites`
+where code_region != '99'
+  and code_departement = '999'
+order by annee, code_region, proportion_comorb_publiee desc;
+```
+
+Pour le niveau départemental, remplacer le filtre géographique par `code_region != '99' and code_departement != '999'` et inclure `code_departement` dans la sélection. Les niveaux 1, 2 et 3 sont conservés sans filtre afin d'inspecter toute la classification.
+
+La proportion est affichée par ligne et ne doit pas être additionnée entre comorbidités ou niveaux : les catégories peuvent se recouper. Pour calculer une proportion globale des personnes ayant au moins une comorbidité, il faudrait une définition explicite de la population unique et de son dénominateur ; la somme des proportions publiées ne permet pas de l'obtenir.
+
+#### Montants remboursés selon période et nature de prestation
+
+**Question proposée :** comment le montant de remboursement publié varie-t-il selon le mois de soins, le mois de remboursement, la nature de prestation et le statut de travailleur indépendant ?
+
+```sql
+select
+    periode_soins,
+    periode_remboursement,
+    code_nature_prestation,
+    libelle_nature_prestation,
+    indicateur_travailleur_independant,
+    count(*) as nombre_lignes_source,
+    countif(montant_remboursement is null) as montants_non_convertibles,
+    sum(montant_remboursement) as montant_remboursement_total
+from `cnam-pipeline.cnam_marts.fact_depenses`
+group by
+    periode_soins,
+    periode_remboursement,
+    code_nature_prestation,
+    libelle_nature_prestation,
+    indicateur_travailleur_independant
+order by periode_soins, periode_remboursement, code_nature_prestation;
+```
+
+Cette question correspond aux champs présents dans `fact_depenses` et aux dimensions `dim_periode` et `dim_prestation`. Le `SUM` est exploratoire : avant d'interpréter le total, confirmer dans le dictionnaire CNAM l'unité, le caractère additif du montant et le grain source. Le compteur de valeurs nulles permet de repérer des montants que `SAFE_CAST` n'a pas pu convertir.
 
 ## Sources de données
 
@@ -136,10 +271,3 @@ Comparer les nombres de lignes et les colonnes obtenus aux sources et aux schém
 - Les fichiers mensuels peuvent être volumineux : prévoir suffisamment d'espace disque et vérifier les téléchargements avant fusion.
 - Les pages et données sources officielles peuvent changer ; confirmer le millésime et les définitions de données au moment du téléchargement.
 
-## Partie dbt
-
-Le projet dbt est situé dans [`dbt/cnam-pipeline/`](./dbt/cnam-pipeline/).
-Cette partie permettra de transformer les tables chargées dans BigQuery avec
-Bruin en modèles staging, intermédiaires et marts.
-
-Les transformations dbt seront complétées progressivement.
