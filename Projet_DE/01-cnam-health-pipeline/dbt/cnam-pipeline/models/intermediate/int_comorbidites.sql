@@ -16,7 +16,7 @@ with comorbidites as (
         patho_niv2_comorb,
         patho_niv3_comorb,
         niveau_prioritaire
-    from {{ ref('stg_comorbidités') }}
+    from {{ ref('stg_comorbidites') }}
 )
 
 select

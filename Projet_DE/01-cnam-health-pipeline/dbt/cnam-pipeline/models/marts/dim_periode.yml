@@ -1,9 +1,15 @@
 version: 2
 
 models:
-  - name: dim_periode_depenses
+  - name: dim_periode
     description: >
-      Dimension destinée à l'analyse des périodes de dépenses.
+      Combinaisons distinctes des périodes de soins et de remboursement.
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns:
+              - periode_soins
+              - periode_remboursement
     columns:
       - name: periode_remboursement
         description: Période de remboursement issue de la source.

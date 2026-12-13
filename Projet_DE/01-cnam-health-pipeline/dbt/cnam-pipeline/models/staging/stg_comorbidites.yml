@@ -1,7 +1,7 @@
 version: 2
 
 models:
-  - name: stg_comorbidités
+  - name: stg_comorbidites
     description: >
       Indicateurs annuels de comorbidités issus de la source CNAM, aux niveaux
       national, régional et départemental.

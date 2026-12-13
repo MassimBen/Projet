@@ -15,7 +15,7 @@ Les sources sont déclarées dans [`models/staging/__sources.yml`](./models/stag
 ## Organisation des modèles
 
 - [`models/staging/`](./models/staging/) : première normalisation des sources.
-- [`models/intermediaire/`](./models/intermediaire/) : transformations métier à compléter progressivement.
+- [`models/intermediate/`](./models/intermediate/) : transformations métier à compléter progressivement.
 - [`models/marts/`](./models/marts/) : modèles d'analyse à compléter progressivement.
 - [`models/test/`](./models/test/) : contrôles de cohérence géographique.
 

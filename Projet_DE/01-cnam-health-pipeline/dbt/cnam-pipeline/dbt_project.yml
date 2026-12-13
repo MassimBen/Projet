@@ -9,17 +9,16 @@ clean-targets:
   - "target"
   - "dbt_packages"
 
-seeds:
-  # Builds seeds into '<your_schema_name>_raw'
-  cnam-pipeline:
-    +schema: raw
 
 models:
   cnam-pipeline:
     +static_analysis: strict
-    # Materialize staging models as views.
     staging:
-      +materialized: view
+      +materialized: ephemeral
+      +enabled: true
+    intermediate:
+      +materialized: ephemeral
+      +enabled: true
     marts:
       +materialized: table
       +enabled: true
