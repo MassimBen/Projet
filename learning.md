@@ -285,4 +285,4 @@ La suite vérifie actuellement **42 tests réussis**. Les montants négatifs, le
 
 ### Assistance par intelligence artificielle
 
-Une IA a été utilisée comme aide à l'analyse des erreurs dbt, à la proposition de corrections des tests et conversions, ainsi qu'à la rédaction de cette documentation. Les changements proposés ont été vérifiés avec `dbt build` ; cette validation technique ne remplace pas la validation métier. Le pipeline n'intègre pas de fonctionnalité d'IA à l'exécution, et les hypothèses relatives aux montants, aux taux et au grain des données doivent encore être confirmées à partir de la documentation CNAM.
+Une IA a été utilisée comme aide à l'analyse des erreurs dbt, à la proposition de corrections des tests et conversions, ainsi qu'à la rédaction de cette documentation. Les changements proposés ont été vérifiés avec `dbt build` ; cette validation technique ne remplace pas la validation métier. Le pipeline n'intègre pas de fonctionnalité d'IA à l'exécution.
