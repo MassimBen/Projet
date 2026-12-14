@@ -37,9 +37,9 @@ Les colonnes préfixées par `l_` sont des libellés associés à des codes. Ne 
 
 **Sources officielles :**
 
-- [Fiche du jeu de données](https://data.ameli.fr/explore/dataset/comorbidites/information/) — description générale et définitions.
-- [Métadonnées de l'API](https://data.ameli.fr/api/explore/v2.1/catalog/datasets/comorbidites) — noms de champs, types et descriptions exposées par le catalogue.
-- [Export CSV utilisé par le pipeline](https://data.ameli.fr/api/explore/v2.1/catalog/datasets/comorbidites/exports/csv?use_labels=false&delimiter=%3B) — valeurs effectivement récupérées ; séparateur `;`.
+- [Fiche du jeu de données](https://data.ameli.fr/explore/dataset/comorbidites/information/) - description générale et définitions.
+- [Métadonnées de l'API](https://data.ameli.fr/api/explore/v2.1/catalog/datasets/comorbidites) - noms de champs, types et descriptions exposées par le catalogue.
+- [Export CSV utilisé par le pipeline](https://data.ameli.fr/api/explore/v2.1/catalog/datasets/comorbidites/exports/csv?use_labels=false&delimiter=%3B) - valeurs effectivement récupérées ; séparateur `;`.
 
 Les descriptions ci-dessous proviennent principalement des descriptions de champs du catalogue et de la fiche du jeu.
 
