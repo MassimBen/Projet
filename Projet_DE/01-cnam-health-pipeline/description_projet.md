@@ -2,7 +2,7 @@
 
 ## Présentation
 
-Ce projet met en place un pipeline ELT avec Bruin et Google Cloud Platform. Il charge dans BigQuery :
+Ce projet met en place une pipeline ELT avec Bruin et Google Cloud Platform. Il charge dans BigQuery :
 
 - des données mensuelles de dépenses de santé CNAM téléchargées manuellement ;
 - des données de comorbidités récupérées depuis l'API Data ameli ;
