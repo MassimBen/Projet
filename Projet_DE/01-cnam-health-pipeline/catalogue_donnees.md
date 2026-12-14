@@ -6,9 +6,9 @@ Ce document décrit les colonnes utilisées par les trois assets du pipeline. Le
 
 **Sources :**
 
-- [Catalogue officiel des données open data de l'Assurance Maladie](https://www.assurance-maladie.ameli.fr/etudes-et-donnees/donnees/liste-donnees-open-data) — téléchargement des fichiers CSV.
-- [Rubrique « Dépenses d'assurance maladie »](https://www.assurance-maladie.ameli.fr/etudes-et-donnees/par-theme/depenses-assurance-maladie) — contexte général des dépenses publiées.
-- En-tête des fichiers CSV mensuels utilisés par le pipeline — noms des variables.
+- [Catalogue officiel des données open data de l'Assurance Maladie](https://www.assurance-maladie.ameli.fr/etudes-et-donnees/donnees/liste-donnees-open-data) - téléchargement des fichiers CSV.
+- [Rubrique « Dépenses d'assurance maladie »](https://www.assurance-maladie.ameli.fr/etudes-et-donnees/par-theme/depenses-assurance-maladie) - contexte général des dépenses publiées.
+- En-tête des fichiers CSV mensuels utilisés par le pipeline  noms des variables.
 
 **Limite de provenance :** le dictionnaire CNAM qui définit précisément toutes les variables `NTOT` n'a pas été retrouvé dans les fichiers du projet ni dans les pages citées. Les descriptions du tableau ci-dessous sont donc des interprétations indicatives des noms et libellés, et non des définitions officielles garanties. Pour les unités, codes et règles de calcul, consulter le dictionnaire fourni avec la série téléchargée.
 
