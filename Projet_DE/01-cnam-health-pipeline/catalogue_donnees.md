@@ -66,10 +66,10 @@ Les descriptions ci-dessous proviennent principalement des descriptions de champ
 
 **Sources officielles :**
 
-- [Fiche du jeu de données](https://data.ameli.fr/explore/dataset/patientele-medecintraitant-generalistes-annuelle/information/) — champ, contexte, secret statistique et fréquence de mise à jour.
-- [Méthode « Accès aux soins »](https://data.ameli.fr/pages/methode-acces-aux-soins/) — méthode et définitions complémentaires.
-- [Métadonnées de l'API](https://data.ameli.fr/api/explore/v2.1/catalog/datasets/patientele-medecintraitant-generalistes-annuelle) — noms de champs, types et annotations (dont l'unité des taux).
-- [Export CSV utilisé par le pipeline](https://data.ameli.fr/api/explore/v2.1/catalog/datasets/patientele-medecintraitant-generalistes-annuelle/exports/csv?use_labels=false&delimiter=%3B) — valeurs effectivement récupérées ; séparateur `;`.
+- [Fiche du jeu de données](https://data.ameli.fr/explore/dataset/patientele-medecintraitant-generalistes-annuelle/information/) - champ, contexte, secret statistique et fréquence de mise à jour.
+- [Méthode « Accès aux soins »](https://data.ameli.fr/pages/methode-acces-aux-soins/) - méthode et définitions complémentaires.
+- [Métadonnées de l'API](https://data.ameli.fr/api/explore/v2.1/catalog/datasets/patientele-medecintraitant-generalistes-annuelle) - noms de champs, types et annotations (dont l'unité des taux).
+- [Export CSV utilisé par le pipeline](https://data.ameli.fr/api/explore/v2.1/catalog/datasets/patientele-medecintraitant-generalistes-annuelle/exports/csv?use_labels=false&delimiter=%3B) - valeurs effectivement récupérées ; séparateur `;`.
 
 La source décrit la patientèle moyenne « médecin traitant » des médecins généralistes actifs répondant aux critères de champ du jeu de données, aux niveaux national, régional et départemental. Les descriptions des colonnes reprennent la fiche et les métadonnées officielles.
 
