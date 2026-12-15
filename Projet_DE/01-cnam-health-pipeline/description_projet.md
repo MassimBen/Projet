@@ -127,7 +127,7 @@ La proportion est affichée par ligne et ne doit pas être additionnée entre co
 
 #### Montants remboursés selon période et nature de prestation
 
-**Question proposée :** comment le montant de remboursement publié varie-t-il selon le mois de soins, le mois de remboursement, la nature de prestation et le statut de travailleur indépendant ?
+**Question :** comment le montant de remboursement publié varie-t-il selon le mois de soins, le mois de remboursement, la nature de prestation et le statut de travailleur indépendant ?
 
 ```sql
 select
