@@ -17,11 +17,11 @@ Le projet dbt est situé dans [`dbt/cnam-pipeline/`](./dbt/cnam-pipeline/). Il t
 ### Organisation des modèles
 
 - [`models/staging/`](./dbt/cnam-pipeline/models/staging/) décrit les sources BigQuery et prépare leurs colonnes. Les modèles staging sont éphémères et ne créent pas de relations BigQuery.
-- [`models/intermediate/`](./dbt/cnam-pipeline/models/intermediate/) prépare les données pour l'analyse et conserve les indicateurs publiés.
+- [`models/intermediate/`](./dbt/cnam-pipeline/models/intermediate/) prépare les données pour l'analyse et conserve les indicateurs publiés. Le grain et les règles d'agrégation doivent être validés avant de sommer les mesures.
 - [`models/marts/`](./dbt/cnam-pipeline/models/marts/) contient les tables de faits et les dimensions d'analyse. Les modèles marts sont activés et matérialisés en tables.
 - [`tests/`](./dbt/cnam-pipeline/tests/) contient les tests singuliers SQL ; les tests génériques et descriptions de colonnes sont déclarés dans les fichiers YAML des modèles.
 
-Les faits actuellement définis sont `fact_depenses`, `fact_professionnelles` et `fact_comorbidites`. Les dimensions comprennent `dim_periode`, `dim_prestation`, `dim_professionnelles`, `dim_territoire_professionnelles`, `dim_pathologie` et `dim_territoire_comorbidites`. Les faits conservent les colonnes des modèles intermédiaires sans agrégation.
+Les faits actuellement définis sont `fact_depenses`, `fact_professionnelles` et `fact_comorbidites`. Les dimensions comprennent `dim_periode`, `dim_prestation`, `dim_professionnelles`, `dim_territoire_professionnelles`, `dim_pathologie` et `dim_territoire_comorbidites`. Les faits conservent les colonnes des modèles intermédiaires sans agrégation. Les dimensions existent séparément ; les faits ne les relient pas encore avec des clés étrangères dbt.
 
 Les couches staging et intermediate sont configurées en matérialisation `ephemeral` : dbt les incorpore comme CTE dans les modèles dépendants, sans créer de vues ou de tables BigQuery pour ces couches. Seuls les marts sont matérialisés en tables.
 
@@ -101,13 +101,15 @@ Les lignes nationales, régionales et départementales sont imbriquées : ne pas
 
 #### Proportion de comorbidités par territoire
 
-**Question :** quelles proportions publiées de comorbidités observe-t-on par région ou département, en conservant les niveaux de pathologie disponibles ?
+**Question :** quelles proportions publiées de comorbidités observe-t-on au niveau national, en conservant les niveaux de pathologie disponibles ?
+
+L'API Data ameli utilisée par ce projet ne fournit actuellement que des lignes avec `region=99` et `dept=999`. Ces valeurs sont les agrégats nationaux : elles ne représentent pas une unique région conventionnelle et ne permettent pas de produire une comparaison régionale ou départementale avec les données actuelles.
 
 ```sql
--- Toutes les lignes de classification aux niveaux régionaux.
 select
     annee,
     code_region,
+    code_departement,
     patho_niv1,
     patho_niv2,
     patho_niv3,
@@ -116,18 +118,18 @@ select
     libelle_comorbidite,
     proportion_comorb_publiee
 from `cnam-pipeline.cnam_marts.fact_comorbidites`
-where code_region != '99'
+where code_region = '99'
   and code_departement = '999'
-order by annee, code_region, proportion_comorb_publiee desc;
+order by annee, proportion_comorb_publiee desc;
 ```
 
-Pour le niveau départemental, remplacer le filtre géographique par `code_region != '99' and code_departement != '999'` et inclure `code_departement` dans la sélection. Les niveaux 1, 2 et 3 sont conservés sans filtre afin d'inspecter toute la classification.
+Les niveaux 1, 2 et 3 sont conservés sans filtre afin d'inspecter toute la classification. Tant que la source ne publie pas de codes régionaux ou départementaux réels, les filtres `code_region != '99'` et `code_departement != '999'` ne retournent aucune ligne.
 
 La proportion est affichée par ligne et ne doit pas être additionnée entre comorbidités ou niveaux : les catégories peuvent se recouper. Pour calculer une proportion globale des personnes ayant au moins une comorbidité, il faudrait une définition explicite de la population unique et de son dénominateur ; la somme des proportions publiées ne permet pas de l'obtenir.
 
 #### Montants remboursés selon période et nature de prestation
 
-**Question :** comment le montant de remboursement publié varie-t-il selon le mois de soins, le mois de remboursement, la nature de prestation et le statut de travailleur indépendant ?
+**Question proposée :** comment le montant de remboursement publié varie-t-il selon le mois de soins, le mois de remboursement, la nature de prestation et le statut de travailleur indépendant ?
 
 ```sql
 select
