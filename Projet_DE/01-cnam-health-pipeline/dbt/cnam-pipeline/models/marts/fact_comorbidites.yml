@@ -4,6 +4,8 @@ models:
   - name: fact_comorbidites
     description: >
       Table de faits reprenant les lignes du modèle int_comorbidites sans agrégation.
+      Les données actuelles de l'API sont uniquement nationales : code_region vaut 99
+      et code_departement vaut 999. Aucun niveau régional ou départemental réel n'est disponible.
     columns:
       - name: annee
         description: Année de référence de l'observation.
