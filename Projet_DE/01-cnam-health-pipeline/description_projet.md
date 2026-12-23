@@ -2,6 +2,18 @@
 
 ## Présentation
 
+
+Pipeline ELT automatisé récupérant des données publiques de santé (CNAM / Data ameli) pour les centraliser et les modéliser dans BigQuery afin de les rendre prêtes à l'analyse.
+
+```mermaid
+flowchart LR
+    A["Sources\nCSV CNAM + API ameli"] --> B["Ingestion\nBruin (Python / Seed)"]
+    B --> C[("BigQuery (EU)\ndataset : cnam")]
+    C --> D["Transformation\ndbt (staging → intermediate → marts)"]
+    D --> E[("BigQuery (EU)\ndataset : cnam_marts")]
+    TF["Terraform (Infrastructure)"] -.-> C
+```
+
 Ce projet met en place un pipeline ELT avec Bruin et Google Cloud Platform. Il charge dans BigQuery :
 
 - des données mensuelles de dépenses de santé CNAM téléchargées manuellement ;
