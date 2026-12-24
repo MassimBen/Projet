@@ -1,10 +1,4 @@
 
-```markdown
-> 🇫🇷 **[Lire ce README en français](./README.md)**
-```
-
-Et voici le contenu complet de **`README.en.md`** :
-
 
 # Project Description — CNAM Data Pipeline
 
