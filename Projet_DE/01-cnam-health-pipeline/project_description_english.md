@@ -2,7 +2,6 @@
 
 # Project Description — CNAM Data Pipeline
 
-> 🇫🇷 **[Lire ce README en français](./README.md)**
 
 ## Overview
 
