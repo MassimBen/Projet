@@ -1,13 +1,11 @@
-Voici une traduction anglaise complète et fidèle de votre `README.md`, prête à être enregistrée dans un fichier `README.en.md` à la racine de votre dépôt.
 
-Pour une intégration optimale sur GitHub, je vous conseille d'ajouter simplement ce petit bandeau tout en haut de votre `README.md` français actuel :
 ```markdown
 > 🇫🇷 **[Lire ce README en français](./README.md)**
 ```
 
 Et voici le contenu complet de **`README.en.md`** :
 
-```markdown
+
 # Project Description — CNAM Data Pipeline
 
 > 🇫🇷 **[Lire ce README en français](./README.md)**
@@ -295,4 +293,3 @@ Compare the resulting row counts and columns against the sources and the schemas
 - An HTTP error, an API schema change, or a delimiter change can cause Python assets to fail; check the run log for the detailed message.
 - Monthly files can be large: ensure sufficient disk space and verify downloads before merging.
 - Official source pages and data may change; confirm the vintage and data definitions at download time.
-```
