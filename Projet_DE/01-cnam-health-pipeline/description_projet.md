@@ -33,7 +33,7 @@ Le projet dbt est situé dans [`dbt/cnam-pipeline/`](./dbt/cnam-pipeline/). Il t
 - [`models/marts/`](./dbt/cnam-pipeline/models/marts/) contient les tables de faits et les dimensions d'analyse. Les modèles marts sont activés et matérialisés en tables.
 - [`tests/`](./dbt/cnam-pipeline/tests/) contient les tests singuliers SQL ; les tests génériques et descriptions de colonnes sont déclarés dans les fichiers YAML des modèles.
 
-Les faits actuellement définis sont `fact_depenses`, `fact_professionnelles` et `fact_comorbidites`. Les dimensions comprennent `dim_periode`, `dim_prestation`, `dim_professionnelles`, `dim_territoire_professionnelles`, `dim_pathologie` et `dim_territoire_comorbidites`. Les faits conservent les colonnes des modèles intermédiaires sans agrégation. Les dimensions existent séparément ; les faits ne les relient pas encore avec des clés étrangères dbt.
+Les faits actuellement définis sont `fact_depenses`, `fact_professionnelles` et `fact_comorbidites`. Les dimensions comprennent `dim_periode`, `dim_prestation`, `dim_professionnelles`, `dim_territoire_professionnelles`, `dim_pathologie` et `dim_territoire_comorbidites`. Les tables de faits conservent les colonnes des modèles intermédiaires sans agrégation. Les dimensions sont définies séparément et contiennent les colonnes nécessaires aux jointures. Toutefois, les relations entre les tables de faits et les dimensions ne sont pas encore explicitement définies à l'aide de clés étrangères.
 
 Les couches staging et intermediate sont configurées en matérialisation `ephemeral` : dbt les incorpore comme CTE dans les modèles dépendants, sans créer de vues ou de tables BigQuery pour ces couches. Seuls les marts sont matérialisés en tables.
 
