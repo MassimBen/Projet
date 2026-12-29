@@ -1,7 +1,20 @@
+# Bruin
 .bruin.yml
 logs/runs
 logs/*.log
+
+# Python
 __pycache__/
 *.py[cod]
+
+# Fichiers CSV CNAM
 /Projet_DE/01-cnam-health-pipeline/bruin/cnam-pipeline/pipeline/assets/ingestion/NTOT2025_*.CSV
 /Projet_DE/01-cnam-health-pipeline/bruin/cnam-pipeline/pipeline/assets/ingestion/NTOT2025_*_seed.csv
+
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+crash.log
+crash.*.log
