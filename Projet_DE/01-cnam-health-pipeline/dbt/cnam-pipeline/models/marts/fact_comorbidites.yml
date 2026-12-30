@@ -6,6 +6,15 @@ models:
       Table de faits reprenant les lignes du modèle int_comorbidites sans agrégation.
       Les données actuelles de l'API sont uniquement nationales : code_region vaut 99
       et code_departement vaut 999. Aucun niveau régional ou départemental réel n'est disponible.
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns:
+              - annee
+              - code_region
+              - code_departement
+              - top_pathologie
+              - comorbidite
     columns:
       - name: annee
         description: Année de référence de l'observation.
