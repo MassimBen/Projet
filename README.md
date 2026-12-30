@@ -60,8 +60,7 @@ Six tables de dimensions complètent les modèles analytiques.
 
 ## Documentation
 
-- [Documentation détaillée en français](./description_projet.md)
-- [English documentation](./project_description_english.md)
-- [Catalogue des jeux de données](./catalogue_donnees.md)
-- [learning.md](./learning.md)
-- 
+- [Documentation détaillée en français](./Projet_DE/01-cnam-health-pipeline/description_projet.md)
+- [English documentation](./Projet_DE/01-cnam-health-pipeline/project_description_english.md)
+- [Catalogue des jeux de données](./Projet_DE/01-cnam-health-pipeline/catalogue_donnees.md)
+- [Journal d'apprentissage](./learning.md)
