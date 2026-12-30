@@ -11,6 +11,8 @@ __pycache__/
 /Projet_DE/01-cnam-health-pipeline/bruin/cnam-pipeline/pipeline/assets/ingestion/NTOT2025_*.CSV
 /Projet_DE/01-cnam-health-pipeline/bruin/cnam-pipeline/pipeline/assets/ingestion/NTOT2025_*_seed.csv
 
+# log dbt
+/Projet_DE/01-cnam-health-pipeline/dbt/logs/
 # Terraform
 .terraform/
 *.tfstate
