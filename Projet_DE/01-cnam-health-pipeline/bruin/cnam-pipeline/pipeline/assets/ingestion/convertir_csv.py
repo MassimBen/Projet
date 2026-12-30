@@ -1,10 +1,7 @@
 import csv
 from pathlib import Path
 
-dossier = Path(
-    r"D:\Pipeline_ELT_gcp\Projet\Projet_DE\01-cnam-health-pipeline"
-    r"\bruin\cnam-pipeline\pipeline\assets\ingestion"
-)
+dossier = Path(__file__).resolve().parent
 
 source = dossier / "NTOT2025_janvier_avril.CSV"
 destination = dossier / "NTOT2025_janvier_avril_seed.csv"
